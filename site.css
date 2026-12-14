@@ -1,0 +1,59 @@
+/* Hallmark · shape: long document · genre: editorial · theme: brand
+ * paper: oklch(100% 0 0) · accent: oklch(72% 0.14 62) · display: Instrument Sans · body: Instrument Sans · hero: a plain title and one sentence · nav: wordmark left, two text links · footer: a quiet line, the operator and the other page · signature: the Brown Nose wordmark over a short orange rule
+ * axes: light/grotesk-sans/warm · posture: document · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V2 · weakest: V (a text-only page), kept quiet on purpose: people come here to read a policy or find a way to reach someone */
+/* waive 7b: Brown Nose is white throughout by the brand's own feedback (December 2026); a tinted paper would be off-brand */
+/* waive 58: a privacy policy's length is set by what it has to disclose; it is a document read top to bottom, not a page of screens */
+/* waive 44b: no hero action; a support and privacy page's job is reading, and the contact link sits in the first section */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --measure: 42rem; }
+
+.site-head { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.site-head .container,
+.site-foot .container { max-width: calc(var(--measure) + 2 * var(--gutter)); }
+.site-head .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); flex-wrap: wrap; }
+.brand { display: block; padding-block: var(--space-xs); }
+.brand img { width: 168px; height: auto; }
+.site-nav { display: flex; gap: var(--space-lg); }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.site-nav a:hover { border-color: var(--color-rule); }
+.site-nav a:active { color: var(--color-muted); }
+.site-nav a[aria-current="page"] { border-color: var(--color-accent); }
+.site-nav a:focus-visible { outline-offset: 4px; }
+
+main.container { max-width: calc(var(--measure) + 2 * var(--gutter)); padding-block: var(--space-2xl) var(--space-3xl); }
+.doc h1 { font-size: var(--text-display-s); font-weight: 700; letter-spacing: -0.025em; max-width: 16ch; }
+.doc h1::after { content: ""; display: block; width: 56px; height: 4px; margin-top: var(--space-lg); background: var(--color-accent); border-radius: var(--radius-pill); }
+.doc .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.doc .updated { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.doc h2 { font-size: var(--text-title); font-weight: 700; letter-spacing: -0.01em; margin-top: var(--space-2xl); }
+.doc h2 + p, .doc h2 + ul, .doc h2 + dl { margin-top: var(--space-sm); }
+.doc p + p, .doc p + ul, .doc ul + p, .doc dl + p { margin-top: var(--space-md); }
+.doc p, .doc li, .doc dd { line-height: 1.7; color: var(--color-ink-2); }
+.doc ul { margin: 0; padding-left: 1.25em; max-width: 65ch; }
+.doc li + li { margin-top: var(--space-xs); }
+.doc li::marker { color: var(--color-accent); }
+.doc strong { color: var(--color-ink); font-weight: 600; }
+.doc a { color: var(--color-ink); text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.doc a:hover { text-decoration-color: var(--color-ink); }
+.doc a:active { color: var(--color-muted); }
+
+.contact { margin-top: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); border-radius: 16px; }
+.contact p { color: var(--color-ink); }
+.contact .mail { display: inline-block; margin-top: var(--space-xs); font-size: var(--text-lg); font-weight: 600; overflow-wrap: anywhere; }
+
+.qa { margin: 0; }
+.qa dt { margin-top: var(--space-lg); font-weight: 600; color: var(--color-ink); }
+.qa dd { margin: var(--space-2xs) 0 0; max-width: 65ch; }
+
+.site-foot { border-top: var(--rule-hair) solid var(--color-rule); }
+.site-foot .container { padding-block: var(--space-lg) var(--space-xl); display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+.site-foot p { font-size: var(--text-sm); color: var(--color-muted); }
+.site-foot a { color: var(--color-ink); }
+
+@media (max-width: 40rem) {
+  main.container { padding-block: var(--space-xl) var(--space-2xl); }
+  .brand img { width: 144px; }
+}
